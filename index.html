@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="RETROTVINDIA — a nostalgic Indian retro TV simulator that flips through ads, movies, songs, news, entertainment, and kids playlists."
+    />
+    <title>RETROTVINDIA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="hero" id="top">
+      <div class="hero__inner">
+        <p class="kicker">Portfolio Project</p>
+        <h1 class="title">RETROTVINDIA</h1>
+        <p class="lede">
+          Made this for fun and to test whether it is possible to make it by a non coder at all using only AI.
+        </p>
+        <div class="hero__actions">
+          <a class="btn-primary" href="#experience">View Experience</a>
+          <button class="btn-ghost" type="button" id="openGuideTop">Choose Categories</button>
+        </div>
+        <p class="micro" id="serveHint" hidden>
+          Tip: Open via a real URL (Vercel) or <code>http://localhost</code>. YouTube embeds often fail when opened as a file.
+        </p>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+      <section class="experience" id="experience" aria-label="Retro TV experience">
+        <div class="experience__top">
+          <div class="experience__copy">
+            <h2>Flip Channels Like It’s 2005</h2>
+            <p>
+              Pick the categories you want, power on the TV, then use channel + volume buttons. Some videos may block embedding;
+              when that happens we’ll skip.
+            </p>
+          </div>
+
+          <div class="categories" aria-label="Categories">
+            <div class="categories__header">
+              <div>
+                <div class="categories__label">Categories</div>
+                <div class="categories__sub">Tick to include in rotation</div>
+              </div>
+              <div class="categories__actions">
+                <button class="btn-mini" type="button" id="selectAll">All</button>
+                <button class="btn-mini" type="button" id="selectNone">None</button>
+              </div>
+            </div>
+            <div class="categories__list" id="categoryList"></div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <section class="tv" aria-label="Retro CRT TV">
+            <div class="tv__shell">
+              <div class="tv__bezel">
+                <div class="tv__screen" id="screen">
+                  <div class="tv__video" id="tvVideo">
+                    <div id="player"></div>
+                  </div>
+                  <div class="tv__overlay" id="screenOverlay" aria-hidden="true">
+                    <div class="overlay__brand">SONY</div>
+                    <div class="overlay__state" id="overlayState">Power Off</div>
+                    <div class="overlay__hint" id="overlayHint">Press Power to begin</div>
+                  </div>
+                  <div class="tv__static" id="static" aria-hidden="true"></div>
+                  <div class="tv__scan" aria-hidden="true"></div>
+                  <div class="tv__glow" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="tv__lower">
+                <div class="tv__speaker" aria-hidden="true"></div>
+
+                <div class="deck" aria-label="TV controls">
+                  <div class="deck__row">
+                    <button class="btn-deck" type="button" id="power">Power</button>
+                    <button class="btn-deck" type="button" id="menu">Guide</button>
+                  </div>
+                  <div class="deck__row">
+                    <button class="btn-deck" type="button" id="chUp">CH ▲</button>
+                    <button class="btn-deck" type="button" id="chDown">CH ▼</button>
+                  </div>
+                  <div class="deck__row">
+                    <button class="btn-deck" type="button" id="volUp">VOL +</button>
+                    <button class="btn-deck" type="button" id="volDown">VOL −</button>
+                  </div>
+
+                  <div class="meter" aria-label="Volume">
+                    <div class="meter__label">
+                      <span>Volume</span>
+                      <span class="meter__value" id="volumeValue">60</span>
+                    </div>
+                    <div class="meter__bar" aria-hidden="true">
+                      <div class="meter__fill" id="volumeFill"></div>
+                    </div>
+                  </div>
+
+                  <div class="status" id="status" aria-live="polite" aria-atomic="true">Power Off</div>
+                  <div class="hint" id="hint">If audio is blocked, click play inside the video once.</div>
+
+                  <div class="deck__row deck__row--aux">
+                    <button class="btn-aux" type="button" id="random">Random</button>
+                    <button class="btn-aux" type="button" id="mute">Mute</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="now" aria-label="Now playing">
+              <div class="now__label">Now Playing</div>
+              <div class="now__title" id="nowPlaying">—</div>
+            </div>
+          </section>
+
+          <aside class="panel" aria-label="Project notes">
+            <div class="card">
+              <h3>Controls</h3>
+              <ul>
+                <li><strong>P</strong>: Power</li>
+                <li><strong>↑/↓</strong>: Channel</li>
+                <li><strong>+/−</strong>: Volume</li>
+                <li><strong>M</strong>: Mute</li>
+                <li><strong>G</strong>: Open Guide</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>Notes</h3>
+              <p>
+                This is a portfolio demo using YouTube embeds. Some videos/playlists may not allow embedding or may be blocked by
+                adblock/tracking protection.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <section class="modal" id="guide" aria-label="Category guide" aria-hidden="true">
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+        <div class="modal__header">
+          <h2 id="guideTitle">Choose Categories</h2>
+          <button class="btn-ghost" type="button" id="closeGuide">Close</button>
+        </div>
+        <p class="modal__desc">Channel up/down will only rotate through the categories you tick.</p>
+        <div class="modal__list" id="guideCategoryList"></div>
+        <div class="modal__actions">
+          <button class="btn-mini" type="button" id="selectAll2">Select All</button>
+          <button class="btn-mini" type="button" id="selectNone2">Select None</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="yt-probe" aria-hidden="true"><div id="probe"></div></div>
+
+    <noscript>
+      <div class="noscript">
+        <strong>JavaScript is required.</strong> This project uses the YouTube embed API.
+      </div>
+    </noscript>
+
+    <script>
+      (function () {
+        try {
+          if (location.protocol === "file:") {
+            var el = document.getElementById("serveHint");
+            if (el) el.hidden = false;
+          }
+        } catch {}
+      })();
+    </script>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
